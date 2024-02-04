@@ -4,6 +4,7 @@ const buttonCreateTask = document.querySelector('#criar-tarefa');
 const ol = document.querySelector('#lista-tarefas');
 const buttonClearAll = document.querySelector('#apaga-tudo');
 const buttonRemoveFinished = document.querySelector('#remover-finalizados');
+const buttonSaveTasks = document.querySelector('#salvar-tarefas');
 
 // configurar elementos.
 inputAddTask.classList.add('inline-block-widgets');
@@ -13,6 +14,13 @@ buttonClearAll.classList.add('inline-block-widgets');
 buttonClearAll.innerText = 'apagar tudo';
 buttonRemoveFinished.classList.add('inline-block-widgets');
 buttonRemoveFinished.innerText = 'remover finalizados';
+buttonSaveTasks.classList.add('inline-block-widgets');
+buttonSaveTasks.innerText = 'salvar tarefas';
+
+function getSavedTasks() {
+  const liContents = JSON.parse(window.localStorage.getItem('liContents'));
+  return liContents;
+}
 
 function changeBgToGray(event) {
   const oldSelected = document.querySelector('.selected');
@@ -30,33 +38,59 @@ function taskFinalized(event) {
     : event.target.classList.remove('completed');
 }
 
-function clearText(event) {
-  const newLineItem = document.createElement('li');
-  newLineItem.innerText = inputAddTask.value;
+function createTask(event, liContents) {
+  let newLineItem = document.createElement('li');
+  if (liContents) {
+    newLineItem.innerHTML = liContents[0];
+    newLineItem.className = liContents[1];
+  } else {
+    newLineItem.innerText = inputAddTask.value;
+  }
   newLineItem.addEventListener('click', changeBgToGray);
   newLineItem.addEventListener('dblclick', taskFinalized);
   ol.appendChild(newLineItem);
   inputAddTask.value = '';
 }
 
-buttonCreateTask.addEventListener('click', clearText);
+// adicionando itens antigos à página.
+const liContentsHTML = getSavedTasks();
+if (liContentsHTML) {
+  for (let indexLi = 0; indexLi < liContentsHTML.length; indexLi += 1) {
+    const liContent = liContentsHTML[indexLi];
+    createTask('', liContent);
+  }
+}
 
-function clearAll() {
+buttonCreateTask.addEventListener('click', createTask);
+
+function removeAll() {
   while (ol.firstElementChild) {
     ol.removeChild(ol.firstElementChild);
   }
 }
 
-buttonClearAll.addEventListener('click', clearAll);
+buttonClearAll.addEventListener('click', removeAll);
 
 function removeFinished() {
-  const length = ol.children.length;
-  for (let indexLi = 0; indexLi < length; indexLi += 1) {
+  for (let indexLi = 0; indexLi < ol.children.length; indexLi += 1) {
     const li = ol.children[indexLi];
     if (li.classList.contains('completed')) {
       ol.removeChild(li);
+      indexLi -= 1;
     }
   }
 }
 
 buttonRemoveFinished.addEventListener('click', removeFinished);
+
+function saveTasks() {
+  const length = ol.children.length;
+  const liContents = [];
+  for (let indexLi = 0; indexLi < length; indexLi += 1) {
+    const li = ol.children[indexLi];
+    liContents.push([li.innerText, li.className]);
+  }
+  window.localStorage.setItem('liContents', JSON.stringify(liContents));
+}
+
+buttonSaveTasks.addEventListener('click', saveTasks);
