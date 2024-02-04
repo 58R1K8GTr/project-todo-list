@@ -9,7 +9,13 @@ buttonCreateTask.classList.add('inline-block-widgets');
 buttonCreateTask.innerText = 'adicionar item';
 
 function changeBgToGray(event) {
+  const oldSelected = document.querySelector('.selected');
+  if (oldSelected) {
+    oldSelected.classList.remove('selected');
+    oldSelected.style.backgroundColor = 'white';
+  }
   event.target.style.backgroundColor = 'gray';
+  event.target.classList.add('selected');
 }
 
 function clearText(event) {
