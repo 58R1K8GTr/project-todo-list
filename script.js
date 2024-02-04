@@ -6,11 +6,16 @@ const ol = document.querySelector('#lista-tarefas');
 // configurar elementos.
 inputAddTask.classList.add('inline-block-widgets');
 buttonCreateTask.classList.add('inline-block-widgets');
-buttonCreateTask.innerText = 'apagar texto';
+buttonCreateTask.innerText = 'adicionar item';
+
+function changeBgToGray(event) {
+  event.target.style.backgroundColor = 'gray';
+}
 
 function clearText(event) {
   const newLineItem = document.createElement('li');
   newLineItem.innerText = inputAddTask.value;
+  newLineItem.addEventListener('click', changeBgToGray);
   ol.appendChild(newLineItem);
   inputAddTask.value = '';
 }
