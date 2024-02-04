@@ -18,10 +18,17 @@ function changeBgToGray(event) {
   event.target.classList.add('selected');
 }
 
+function taskFinalized(event) {
+  (!event.target.classList.contains('completed'))
+    ? event.target.classList.add('completed')
+    : event.target.classList.remove('completed');
+}
+
 function clearText(event) {
   const newLineItem = document.createElement('li');
   newLineItem.innerText = inputAddTask.value;
   newLineItem.addEventListener('click', changeBgToGray);
+  newLineItem.addEventListener('dblclick', taskFinalized);
   ol.appendChild(newLineItem);
   inputAddTask.value = '';
 }

@@ -1,8 +1,12 @@
 .inline-block-widgets {
-    display: inline-block;
-    margin-right: 5px;
+  display: inline-block;
+  margin-right: 5px;
 }
 
 header {
-    font-size: 5em;
+  font-size: 5em;
+}
+
+.completed {
+  text-decoration: line-through solid black;
 }
