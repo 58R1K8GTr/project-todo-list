@@ -2,11 +2,14 @@
 const inputAddTask = document.querySelector('#texto-tarefa');
 const buttonCreateTask = document.querySelector('#criar-tarefa');
 const ol = document.querySelector('#lista-tarefas');
+const buttonClearAll = document.querySelector('#apaga-tudo');
 
 // configurar elementos.
 inputAddTask.classList.add('inline-block-widgets');
 buttonCreateTask.classList.add('inline-block-widgets');
 buttonCreateTask.innerText = 'adicionar item';
+buttonClearAll.classList.add('inline-block-widgets');
+buttonClearAll.innerText = 'apagar tudo';
 
 function changeBgToGray(event) {
   const oldSelected = document.querySelector('.selected');
@@ -34,3 +37,11 @@ function clearText(event) {
 }
 
 buttonCreateTask.addEventListener('click', clearText);
+
+function clearAll() {
+  while (ol.firstElementChild) {
+    ol.removeChild(ol.firstElementChild);
+  }
+}
+
+buttonClearAll.addEventListener('click', clearAll);
