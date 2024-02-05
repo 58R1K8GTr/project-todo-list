@@ -5,6 +5,8 @@ const ol = document.querySelector('#lista-tarefas');
 const buttonClearAll = document.querySelector('#apaga-tudo');
 const buttonRemoveFinished = document.querySelector('#remover-finalizados');
 const buttonSaveTasks = document.querySelector('#salvar-tarefas');
+const buttonMoveUp = document.querySelector('#mover-cima');
+const buttonMoveDown = document.querySelector('#mover-baixo');
 
 // configurar elementos.
 inputAddTask.classList.add('inline-block-widgets');
@@ -16,6 +18,10 @@ buttonRemoveFinished.classList.add('inline-block-widgets');
 buttonRemoveFinished.innerText = 'remover finalizados';
 buttonSaveTasks.classList.add('inline-block-widgets');
 buttonSaveTasks.innerText = 'salvar tarefas';
+buttonMoveUp.classList.add('inline-block-widgets');
+buttonMoveUp.innerText = 'mover para cima';
+buttonMoveDown.classList.add('inline-block-widgets');
+buttonMoveDown.innerText = 'mover para baixo';
 
 function getSavedTasks() {
   const liContents = JSON.parse(window.localStorage.getItem('liContents'));
@@ -94,3 +100,29 @@ function saveTasks() {
 }
 
 buttonSaveTasks.addEventListener('click', saveTasks);
+
+function moveUp(event) {
+  const li = document.querySelector('.selected');
+  if (li) {
+    if (li.previousElementSibling) {
+      ol.insertBefore(li, li.previousElementSibling);
+    }
+  }
+}
+
+buttonMoveUp.addEventListener('click', moveUp);
+
+function insertAfter(newNode, referenceNode) {
+  referenceNode.parentNode.insertBefore(newNode, referenceNode.nextSibling);
+}
+
+function moveDown(event) {
+  const li = document.querySelector('.selected');
+  if (li) {
+    if (li.nextElementSibling) {
+      insertAfter(li, li.nextElementSibling);
+    }
+  }
+}
+
+buttonMoveDown.addEventListener('click', moveDown);
