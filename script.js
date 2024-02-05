@@ -7,6 +7,7 @@ const buttonRemoveFinished = document.querySelector('#remover-finalizados');
 const buttonSaveTasks = document.querySelector('#salvar-tarefas');
 const buttonMoveUp = document.querySelector('#mover-cima');
 const buttonMoveDown = document.querySelector('#mover-baixo');
+const buttonRemoveSelected = document.querySelector('#remover-selecionado');
 
 // configurar elementos.
 inputAddTask.classList.add('inline-block-widgets');
@@ -22,6 +23,8 @@ buttonMoveUp.classList.add('inline-block-widgets');
 buttonMoveUp.innerText = 'mover para cima';
 buttonMoveDown.classList.add('inline-block-widgets');
 buttonMoveDown.innerText = 'mover para baixo';
+buttonRemoveSelected.classList.add('inline-block-widgets');
+buttonRemoveSelected.innerText = 'remover selecionado';
 
 function getSavedTasks() {
   const liContents = JSON.parse(window.localStorage.getItem('liContents'));
@@ -126,3 +129,12 @@ function moveDown(event) {
 }
 
 buttonMoveDown.addEventListener('click', moveDown);
+
+function removeSelected() {
+  const li = document.querySelector('.selected');
+  if (li) {
+    ol.removeChild(li);
+  }
+}
+
+buttonRemoveSelected.addEventListener('click', removeSelected);
